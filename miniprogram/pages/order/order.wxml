@@ -1,0 +1,105 @@
+<view class="page theme-{{theme}}">
+  <view class="intro">
+    <text class="page-title">开单</text>
+    <text class="muted intro-sub">离线过账 · 金额毫整数 · 禁止负库存</text>
+  </view>
+
+  <view class="panel">
+    <view class="card-title"><text>单据信息</text></view>
+    <scroll-view scroll-x class="type-scroll">
+      <view class="type-list">
+        <view wx:for="{{types}}" wx:key="type" class="chip {{typeIndex === index ? 'chip-active' : ''}}"
+          data-index="{{index}}" bindtap="onTypeTap">{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="form-grid">
+      <view class="form-item">
+        <text class="muted">单据日期</text>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="picker-value">{{date}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="muted">仓库</text>
+        <picker range="{{warehouseNames}}" value="{{warehouseIndex}}" bindchange="onWarehouseChange">
+          <view class="picker-value">{{warehouseNames[warehouseIndex] || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-item" wx:if="{{needPartner && partnerNames.length > 0}}">
+        <text class="muted">{{direction === 'in' ? '供应商' : '客户'}}</text>
+        <picker range="{{partnerNames}}" value="{{partnerIndex}}" bindchange="onPartnerChange">
+          <view class="picker-value">{{partnerNames[partnerIndex] || '请选择'}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="card-title">
+      <text>商品明细</text>
+      <text class="muted">共 {{items.length}} 行</text>
+    </view>
+    <view wx:if="{{presetHint}}" class="hint">{{presetHint}}</view>
+    <view class="toolbar">
+      <button class="btn btn-outline btn-sm" bindtap="scanCode">扫码录入</button>
+      <picker range="{{productNames}}" value="{{productIndex}}" bindchange="onProductPick">
+        <view class="btn btn-soft btn-sm">选择商品</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{items.length === 0}}" class="empty">还没有明细，扫码或选择商品添加</view>
+    <view wx:for="{{items}}" wx:key="productId" class="item-card">
+      <view class="row">
+        <view>
+          <text class="item-name">{{item.productName}}</text>
+          <view class="muted">{{item.code}} · {{item.spec}} · 可用 {{item.availableText}} {{item.unit}}</view>
+        </view>
+        <text class="btn btn-danger btn-sm" data-index="{{index}}" bindtap="onItemRemove">删除</text>
+      </view>
+      <view class="item-inputs">
+        <view class="input-col">
+          <text class="muted">数量 ({{item.unit}})</text>
+          <input class="input" type="digit" value="{{item.qtyText}}" data-index="{{index}}" data-field="qty" bindinput="onItemInput" />
+        </view>
+        <view class="input-col">
+          <text class="muted">单价 (元)</text>
+          <input class="input" type="digit" value="{{item.priceText}}" data-index="{{index}}" data-field="price" bindinput="onItemInput" />
+        </view>
+        <view class="input-col amount-col">
+          <text class="muted">金额</text>
+          <text class="item-amount">¥{{item.amountText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+    <view class="form-item">
+      <text class="muted">备注</text>
+      <input class="input" placeholder="选填" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+    <view class="settle">
+      <view>
+        <view class="muted">合计数量 {{totalQtyText}}</view>
+        <view class="value">¥{{totalAmountText}}</view>
+      </view>
+      <button class="btn btn-primary save-btn" bindtap="submit">保存开单</button>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="card-title">
+      <text>最近单据</text>
+      <text class="muted">点击查看小票 / 作废</text>
+    </view>
+    <view wx:if="{{recentDocs.length === 0}}" class="empty">暂无单据</view>
+    <view wx:for="{{recentDocs}}" wx:key="id" class="nav-row" data-id="{{item.id}}" bindtap="onRecentTap">
+      <view>
+        <text class="row-title">{{item.no}}</text>
+        <text class="tag tag-alert" wx:if="{{item.isVoid}}">已作废</text>
+        <view class="muted">{{item.typeLabel}} · {{item.date}}</view>
+      </view>
+      <text class="value">¥{{item.amountText}}</text>
+    </view>
+  </view>
+</view>

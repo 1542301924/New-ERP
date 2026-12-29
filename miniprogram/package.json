@@ -1,0 +1,11 @@
+{
+  "name": "jiashun-erp-miniprogram",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "^0.1.4"
+  }
+}

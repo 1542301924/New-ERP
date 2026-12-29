@@ -1,0 +1,17 @@
+{
+  "name": "佳顺进销存管理系统",
+  "short_name": "进销存",
+  "description": "离线优先的进销存与出入库管理系统，支持移动端开单、扫码识别与局域网同步",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0d0d0d",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["business", "productivity"]
+}

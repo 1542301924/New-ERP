@@ -1,0 +1,211 @@
+/**
+ * 设计语言：克制、留白、黑白灰中性色阶 + 单一低饱和强调色。
+ * 令牌与桌面端 src/theme.ts CHAT_TOKENS 完全一致（ChatGPT 式界面思路）。
+ */
+page {
+  --chat-bg: #ffffff;
+  --chat-sidebar: #f9f9f9;
+  --chat-hover: #ececec;
+  --chat-border: #e5e5e5;
+  --chat-ink: #0d0d0d;
+  --chat-muted: #707070;
+  --chat-accent: #0d0d0d;
+  --chat-accent-ink: #ffffff;
+  --chat-success: #2e7d5b;
+  --chat-warning: #a16207;
+  --chat-error: #c2413b;
+  background: #ffffff;
+  color: #0d0d0d;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 32rpx 28rpx 64rpx;
+  background: var(--chat-bg);
+  color: var(--chat-ink);
+}
+
+.theme-dark {
+  --chat-bg: #212121;
+  --chat-sidebar: #171717;
+  --chat-hover: #2f2f2f;
+  --chat-border: #3a3a3a;
+  --chat-ink: #ececec;
+  --chat-muted: #9b9b9b;
+  --chat-accent: #f5f5f5;
+  --chat-accent-ink: #171717;
+  --chat-success: #4ade80;
+  --chat-warning: #fbbf24;
+  --chat-error: #f87171;
+  background: #212121;
+  color: #ececec;
+}
+
+/* 细描边容器：无阴影、无渐变 */
+.panel {
+  background: var(--chat-bg);
+  border: 1rpx solid var(--chat-border);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.muted {
+  color: var(--chat-muted);
+  font-size: 24rpx;
+}
+
+.value {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--chat-ink);
+}
+
+.primary { color: var(--chat-ink); }
+.success { color: var(--chat-success); }
+.warning { color: var(--chat-warning); }
+.danger { color: var(--chat-error); }
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+/* 胶囊按钮：浅色黑底白字，深色白底黑字 */
+.btn {
+  border-radius: 999rpx;
+  font-size: 27rpx;
+  font-weight: 500;
+  line-height: 76rpx;
+  height: 76rpx;
+  text-align: center;
+  padding: 0 32rpx;
+  border: 1rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.btn::after { border: none; }
+.btn-primary {
+  background: var(--chat-accent);
+  color: var(--chat-accent-ink);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--chat-ink);
+  border-color: var(--chat-border);
+}
+.btn-soft {
+  background: var(--chat-hover);
+  color: var(--chat-ink);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--chat-error);
+  border-color: var(--chat-border);
+}
+
+.btn-sm {
+  height: 60rpx;
+  line-height: 58rpx;
+  font-size: 24rpx;
+  padding: 0 24rpx;
+}
+
+.chip {
+  display: inline-block;
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  background: var(--chat-hover);
+  color: var(--chat-muted);
+  font-size: 25rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+  white-space: nowrap;
+}
+
+.chip-active {
+  background: var(--chat-accent);
+  color: var(--chat-accent-ink);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: var(--chat-hover);
+  color: var(--chat-muted);
+}
+
+.tag-alert {
+  background: transparent;
+  color: var(--chat-error);
+  border: 1rpx solid var(--chat-error);
+}
+
+.input {
+  background: var(--chat-bg);
+  border: 1rpx solid var(--chat-border);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  font-size: 28rpx;
+  height: 84rpx;
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--chat-ink);
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--chat-border);
+  margin: 20rpx 0;
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--chat-border);
+}
+
+.nav-row:last-child {
+  border-bottom: none;
+}
+
+.empty {
+  text-align: center;
+  color: var(--chat-muted);
+  padding: 64rpx 0;
+  font-size: 26rpx;
+}

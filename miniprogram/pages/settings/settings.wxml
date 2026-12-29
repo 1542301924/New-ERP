@@ -1,0 +1,57 @@
+<view class="page theme-{{theme}}">
+  <view class="intro">
+    <text class="page-title">设置</text>
+    <text class="muted intro-sub">外观 · 账套 · 本地数据与备份</text>
+  </view>
+
+  <view class="panel">
+    <view class="card-title"><text>外观</text></view>
+    <view class="nav-row">
+      <view>
+        <text class="row-title">主题</text>
+        <view class="muted">与桌面端一致的中性色阶</view>
+      </view>
+      <view class="btn btn-outline btn-sm" bindtap="onToggleTheme">{{theme === 'dark' ? '深色' : '浅色'}} · 切换</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="card-title"><text>账套信息</text><text class="tag">本地存储</text></view>
+    <view class="muted">{{accountName}}</view>
+    <view class="form-item">
+      <text class="muted">公司抬头（用于小票与导出）</text>
+      <input class="input" value="{{companyName}}" placeholder="请填写公司抬头" bindinput="onCompanyInput" />
+    </view>
+    <button class="btn btn-outline btn-sm save-btn" bindtap="saveCompany">保存抬头</button>
+  </view>
+
+  <view class="panel">
+    <view class="card-title"><text>本地数据概览</text></view>
+    <view class="stat-grid">
+      <view class="stat"><text class="muted">仓库</text><text class="value">{{warehouseCount}}</text></view>
+      <view class="stat"><text class="muted">往来单位</text><text class="value">{{partnerCount}}</text></view>
+      <view class="stat"><text class="muted">商品</text><text class="value">{{productCount}}</text></view>
+      <view class="stat"><text class="muted">单据</text><text class="value">{{documentCount}}</text></view>
+      <view class="stat"><text class="muted">库存流水</text><text class="value">{{flowCount}}</text></view>
+      <view class="stat"><text class="muted">占用空间</text><text class="value">{{storageSizeText}}</text></view>
+    </view>
+    <view class="muted note">数据保存在当前微信小程序的本地存储中，断网照常开单；与桌面端数据相互独立，可通过备份文件交换。</view>
+  </view>
+
+  <view class="panel">
+    <view class="card-title"><text>备份与还原</text></view>
+    <view class="action-list">
+      <button class="btn btn-primary" bindtap="exportFile">导出备份文件</button>
+      <button class="btn btn-outline" bindtap="importBackup">从聊天导入备份</button>
+      <button class="btn btn-soft" bindtap="copyBackup">复制备份文本</button>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="card-title"><text>辅助</text></view>
+    <view class="action-list">
+      <button class="btn btn-soft" bindtap="loadDemo">载入演示数据</button>
+      <button class="btn btn-danger" bindtap="resetAll">清空并重置</button>
+    </view>
+  </view>
+</view>

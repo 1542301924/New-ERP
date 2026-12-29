@@ -1,0 +1,52 @@
+.intro {
+  margin: 8rpx 0 32rpx;
+}
+
+.intro-sub {
+  margin-top: 12rpx;
+  display: block;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  margin-top: 20rpx;
+}
+
+.save-btn {
+  margin-top: 20rpx;
+  width: 100%;
+}
+
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx 0;
+}
+
+.stat {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  box-sizing: border-box;
+}
+
+.note {
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--chat-border);
+  line-height: 1.5;
+}
+
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.row-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}

@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+miniprogram/node_modules/
+
+# 构建产物
+dist/
+release/
+*.tsbuildinfo
+
+# 本地运行时数据（LAN 同步数据、日志）
+sync-data/
+*.log
+
+# WorkBuddy 工作区内部数据、应用标记与画布临时文件
+.workbuddy/
+*.genie
+*.miora
+mobile-*.png
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

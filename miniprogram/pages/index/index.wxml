@@ -1,0 +1,56 @@
+<view class="page theme-{{theme}}">
+  <view class="intro">
+    <text class="page-title">今天想管理什么？</text>
+    <text class="muted intro-sub">{{accountName}} · 离线优先，断网照常开单</text>
+  </view>
+
+  <view class="entry-grid">
+    <view wx:for="{{quickEntries}}" wx:key="key" class="entry" data-key="{{item.key}}" bindtap="onQuickTap">
+      <view class="entry-icon">{{item.icon}}</view>
+      <text class="section-title">{{item.title}}</text>
+      <text class="muted">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="card-title">
+      <text>概览</text>
+      <text class="tag">本地存储</text>
+    </view>
+    <view class="stat-grid">
+      <view class="stat">
+        <text class="muted">今日销售 (元)</text>
+        <text class="value">{{todaySalesText}}</text>
+      </view>
+      <view class="stat">
+        <text class="muted">今日单据</text>
+        <text class="value">{{todayDocCount}}</text>
+      </view>
+      <view class="stat">
+        <text class="muted">结存金额 (元)</text>
+        <text class="value">{{stockAmountText}}</text>
+      </view>
+      <view class="stat">
+        <text class="muted">库存预警</text>
+        <text class="value {{alarmCount > 0 ? 'danger' : 'success'}}">{{alarmCount}}</text>
+      </view>
+    </view>
+    <view class="muted meta">{{companyName}} · {{productCount}} 个商品 · {{warehouseCount}} 个仓库</view>
+  </view>
+
+  <view class="panel">
+    <view class="card-title">
+      <text>最近单据</text>
+      <text class="muted">共 {{recentDocs.length}} 条</text>
+    </view>
+    <view wx:if="{{recentDocs.length === 0}}" class="empty">暂无单据，点「快速开单」开始</view>
+    <view wx:for="{{recentDocs}}" wx:key="id" class="nav-row">
+      <view>
+        <text class="row-title">{{item.no}}</text>
+        <text class="tag tag-alert" wx:if="{{item.isVoid}}">已作废</text>
+        <view class="muted">{{item.typeLabel}} · {{item.date}} · {{item.qtyText}} 件</view>
+      </view>
+      <text class="value">¥{{item.amountText}}</text>
+    </view>
+  </view>
+</view>
